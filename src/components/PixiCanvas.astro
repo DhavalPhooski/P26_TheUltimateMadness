@@ -1,0 +1,29 @@
+<div id="pixi-container"></div>
+
+<style>
+  /* Ensure the container takes full screen initially, 
+     though Pixi will resize the canvas automatically */
+ #pixi-container {
+  width: 100vw;
+  /* Remove position: fixed */
+  margin: 0;
+  padding: 0;
+  /* Let the container define the scrollable area */
+  height: 300vh; 
+}
+
+canvas {
+  display: block;
+  /* This ensures the canvas stays at the top if you aren't 
+     moving the canvas itself */
+}
+</style>
+
+<script>
+  import { PixiApp } from '../scripts/App.js';
+  
+  // Initialize when DOM is ready
+  window.addEventListener('DOMContentLoaded', () => {
+      new PixiApp('pixi-container');
+  });
+</script>
