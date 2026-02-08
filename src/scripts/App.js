@@ -25,13 +25,11 @@ async _init() {
 
         // 1. Initialize Pixi to match the container's dimensions (which we'll set to 300vh in CSS)
         await this.app.init({
-background: '#87CEEB',
-    resizeTo: container,
-    antialias: true,
-    autoDensity: true,
-    resolution: window.devicePixelRatio || 1,
-    // Add this to ensure the event system doesn't swallow everything
-    eventMode: 'passive',
+            background: '#87CEEB',
+            resizeTo: container, // Crucial: Resize to the tall div, not the window
+            antialias: true,
+            autoDensity: true,
+            resolution: window.devicePixelRatio || 1,
         });
 
         container.appendChild(this.app.canvas);
@@ -76,14 +74,14 @@ background: '#87CEEB',
 
     onResize() {
         const screenW = window.innerWidth;
-        const screenH = window.innerHeight*3;
-        const heroSectionH = window.innerHeight;
+        const screenH = window.innerHeight;
+
         // Scale Logic
         const scale = screenW / this.logicalWidth;
         this.world.scale.set(scale);
 
         // Positioning Logic
-        const logicalHeight = screenH / scale;
+        const heroSectionH = screenH / scale;
         const marginBytes = 10; 
         
         // Ensure windmill exists before trying to move it
@@ -107,3 +105,33 @@ background: '#87CEEB',
         }
     }
 }
+        // const screenW = window.innerWidth;
+        // const screenH = window.innerHeight*3;
+        // const heroSectionH = window.innerHeight;
+        // // Scale Logic
+        // const scale = screenW / this.logicalWidth;
+        // this.world.scale.set(scale);
+
+        // // Positioning Logic
+        // const logicalHeight = screenH / scale;
+        // const marginBytes = 10; 
+        
+        // // Ensure windmill exists before trying to move it
+        // if (this.windmill) {
+        //     this.windmill.scale.set(0.4);
+        //     this.windmill.y = heroSectionH - 220;
+        //     this.windmill.x = 300; 
+        //     this.windmill.zIndex = 1;
+        // }
+        // if(this.baseClouds){
+        //     this.baseClouds.y=heroSectionH;
+        //     this.baseClouds.x = this.logicalWidth/2; 
+        //     this.baseClouds.scale.set(1.4);
+        //     this.baseClouds.zIndex = 2;
+        // }
+        // if(this.watermill){
+        //                 this.watermill.scale.set(.5);
+        //     this.watermill.y = heroSectionH - 220;
+        //     this.watermill.x = this.logicalWidth-150; 
+        //     this.watermill.zIndex = 1;
+        // }
