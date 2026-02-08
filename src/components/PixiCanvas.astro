@@ -3,19 +3,25 @@
 <style>
   /* Ensure the container takes full screen initially, 
      though Pixi will resize the canvas automatically */
- #pixi-container {
+#pixi-container {
   width: 100vw;
-  /* Remove position: fixed */
+  height: 300vh;
   margin: 0;
   padding: 0;
-  /* Let the container define the scrollable area */
-  height: 300vh; 
+  /* Add this to allow the browser to handle scrolls */
+touch-action: pan-y !important;
+  
+  /* Ensure the canvas doesn't think it needs to capture the pointer */
+  pointer-events: none;
 }
 
 canvas {
+
   display: block;
-  /* This ensures the canvas stays at the top if you aren't 
-     moving the canvas itself */
+  /* Crucial: prevents the canvas from intercepting touch for scrolling */
+  touch-action: pan-y; 
+  /* Fixes a common mobile bug where canvas is treated as an image */
+  pointer-events: none; 
 }
 </style>
 

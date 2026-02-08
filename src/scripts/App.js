@@ -25,11 +25,13 @@ async _init() {
 
         // 1. Initialize Pixi to match the container's dimensions (which we'll set to 300vh in CSS)
         await this.app.init({
-            background: '#87CEEB',
-            resizeTo: container, // Crucial: Resize to the tall div, not the window
-            antialias: true,
-            autoDensity: true,
-            resolution: window.devicePixelRatio || 1,
+background: '#87CEEB',
+    resizeTo: container,
+    antialias: true,
+    autoDensity: true,
+    resolution: window.devicePixelRatio || 1,
+    // Add this to ensure the event system doesn't swallow everything
+    eventMode: 'passive',
         });
 
         container.appendChild(this.app.canvas);
